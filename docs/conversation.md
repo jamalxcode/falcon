@@ -47,3 +47,7 @@ Zambrini/squirrel-view-opus-5-6 (→ github.com)
 **User:** show me the new preview when its done
 
 **Claude:** Sent the second preview.
+
+**User:** fix wings more, and also when the flcom catches the prey, the claws are still outstretched even though it is grsbbing the prey, fix that also
+
+**Claude:** Made the talons close round the prey and hold it all the way home, laid the wing feathers flatter, and changed the glance at 9 to 11 seconds so the spread wing is visible. Sent the third preview.

@@ -96,7 +96,7 @@ def wing(name,par,side,El,lag,F,shoulder,scale,mats,sweep=0.,vis=None,HP=None):
     r=np.radians; ez=np.array([0,1.,0]); HP=R['phase'] if HP is None else HP
     mixf=lambda o,c:r(o)*(1-F)+r(c)*F; e1,e2,e3=El,El*.92,El*.74+lag
     D=lambda a,el:(np.cos(a)[...,None]*np.stack([side*np.cos(el),0*el,np.sin(el)],-1)+np.sin(a)[...,None]*ez)
-    L=scale*np.array([.125,.165,.105]); Sh=np.broadcast_to(np.asarray(shoulder,float),(N,3)); E=Sh+D(mixf(-14,-74)+sweep,e1)*L[0]; Wr=E+D(mixf(30,64)+sweep,e2)*L[1]; Tp=Wr+D(mixf(-6,-80)+sweep,e3)*L[2]
+    L=scale*np.array([.125,.165,.105]); Sh=np.broadcast_to(np.asarray(shoulder,float),(N,3)); E=Sh+D(mixf(-14,-74)+sweep,e1)*L[0]; Wr=E+D(mixf(36,64)+sweep,e2)*L[1]; Tp=Wr+D(mixf(-6,-80)+sweep,e3)*L[2]
     root=Sh*np.array([.10,1,1])+[0,-.085*scale,-.030*scale]; m1=Sh*.5+Wr*.5+(E-(Sh+Wr)*.5)*.30         # the fold of skin between shoulder and wrist keeps this edge nearly straight
     # smooth curve through root, shoulder, forearm, wrist, tip
     kn=np.array([0,.16,.40,.66,1.]); pts=np.stack([root,Sh,m1,Wr,Tp],1); U=np.linspace(0,1,81); w=np.stack([np.interp(U,kn,np.eye(5)[k]) for k in range(5)],1); w=gauss(np.vstack([2*w[:1]-w[1:25][::-1],w,2*w[-1:]-w[-25:-1][::-1]]),5.)[24:-24]; w/=w.sum(1,keepdims=True)
@@ -107,7 +107,7 @@ def wing(name,par,side,El,lag,F,shoulder,scale,mats,sweep=0.,vis=None,HP=None):
         x=np.clip(u,0,1)*80; k=min(int(x),79); f=x-k; g=lambda a:a[:,k]*(1-f)+a[:,k+1]*f; e=g(el); a=g(caz); n_=np.stack([-side*np.sin(e),0*e,np.cos(e)],1); return g(curve),D(a,e),n_,e
     # ---- skin: a rounded aerofoil carrying overlapping rows of small feathers, above and below
     span=L.sum()*1.0+.05*scale; dk=span/(KR-1)
-    def chord(u): return scale*np.interp(u,[0,.15,.45,.68,.88,1],[.085,.098,.092,.074,.042,.012])
+    def chord(u): return scale*np.interp(u,[0,.15,.45,.68,.88,1],[.085,.092,.084,.062,.034,.012])
     def thick(u): return scale*np.interp(u,[0,.2,.45,.7,1],[.017,.0135,.0095,.0062,.0022])
     def surf(u,c,up):
         """u along the span, c 0..1 back from the leading edge -> rest position"""
@@ -115,14 +115,14 @@ def wing(name,par,side,El,lag,F,shoulder,scale,mats,sweep=0.,vis=None,HP=None):
     uu,cc=np.meshgrid(np.linspace(0,1,40),np.linspace(0,1,16),indexing='ij'); t1,t2=np.array(mats['tone']),np.array(mats['edge']); u1,u2=np.array(mats['under']),np.array(mats['spot']); parts=[]
     for up in (True,False):
         P=surf(uu,cc,up); parts.append((P.reshape(-1,3),grid_faces(40,16),np.zeros((640,2)),np.full((640,3),t1*.7 if up else u1*.8)))
-    rows=[(-.03,.14,46),(.02,.16,44),(.07,.18,42),(.13,.21,40),(.20,.25,37),(.29,.30,34),(.40,.40,31),(.54,.52,28),(.72,.80,25)]
+    rows=[(-.04,.16,54),(.01,.17,52),(.06,.19,50),(.12,.22,47),(.19,.27,43),(.28,.34,38),(.39,.46,33),(.53,.66,27)]
     for up in (True,False):
         for ri,(c0,ln,cnt) in enumerate(rows):
             for q in range(cnt):
                 u0=(q+.5*(ri%2)+.25+rs.normal()*.13)/cnt; ss=np.linspace(0,1,7); ww=np.linspace(-1,1,5); prof=np.sqrt(np.clip(1-(np.abs(ss-.42)/.60)**3.2,0,1)); hw=(.80+rs.normal()*.09)/cnt; ln_=ln*(1+rs.normal()*.10); lean=rs.normal()*.22/cnt
                 sk=(.10+.55*np.clip((u0-.6)/.4,0,1))*.0; us=np.clip(u0+hw*prof[:,None]*ww[None]+lean*ss[:,None],0,1.0); cs=c0+rs.normal()*.012+ln_*ss[:,None]*np.ones((1,5)); neg=cs<0
-                P=surf(us,np.abs(cs),up); P[...,2]=np.where(neg,-P[...,2]*.6,P[...,2]); sg=1 if up else -1; lift=scale*(.0008+.0034*ss[:,None]**1.4+.0004*rs.random())-scale*.0010*ww[None]**2*prof[:,None]; P[...,2]+=sg*lift; P[...,1]-=scale*.012*np.clip(cs-1,0,1)
-                y=np.abs(ww)[None]*np.ones((7,1)); x=np.repeat(ss[:,None],5,1); rim=np.clip(np.maximum((y-.62)/.38,(x-.80)/.2),0,1)**.8*(x>.12); tone=1+rs.normal()*.17
+                P=surf(us,np.abs(cs),up); P[...,2]=np.where(neg,-P[...,2]*.6,P[...,2]); sg=1 if up else -1; lift=scale*(.0007+.0013*ss[:,None]**1.3+.0004*rs.random())-scale*.0009*ww[None]**2*prof[:,None]; P[...,2]+=sg*lift; P[...,1]-=scale*.012*np.clip(cs-1,0,1); P[...,2]-=0 if up else scale*.017*smooth(.25,.9,cs)      # the lining stays below the flight feathers
+                y=np.abs(ww)[None]*np.ones((7,1)); x=np.repeat(ss[:,None],5,1); rim=.62*np.clip(np.maximum((y-.70)/.30,(x-.84)/.16),0,1)**1.3*(x>.2); tone=1+rs.normal()*.17
                 if up: c=t1*(1-rim[...,None])*tone+t2*rim[...,None]; c=c*(1-.45*np.exp(-(y/.12)**2))[...,None]
                 else: b=np.exp(-((x-.62)/.17)**2-(y/.42)**2)[...,None]; c=u1*(1-b)*tone+u2*b
                 f=grid_faces(7,5); f=f if (side>0)!=up else f[:,::-1]; parts.append((P.reshape(-1,3),f,np.stack([x,np.repeat(ww[None]*.5+.5,7,0)],-1).reshape(-1,2),c.reshape(-1,3)))
@@ -141,7 +141,7 @@ def wing(name,par,side,El,lag,F,shoulder,scale,mats,sweep=0.,vis=None,HP=None):
         for a in range(4): fc(ao,pth+'rotation_quaternion',a,qn[:,a])
     if vis is not None: hide(o,vis)
     # ---- flight feathers, all seated under the same surface
-    Mp=vane(name+'prim',mats['prim'],.060,.125,.60,.05,side<0,30,9); Ms=vane(name+'sec',mats['sec'],.12,.20,.85,.07,side<0,24,9)
+    Mp=vane(name+'prim',mats['prim'],.060,.125,.60,.05,side<0,30,9); Ms=vane(name+'sec',mats['sec'],.15,.20,.45,.07,side<0,30,11)
     def feather(me,u,back,az,ln,off):
         p,ch,n_,e=at(u); nn=n_; p=p+ch*(back*scale)+nn*(off*scale); x_=D(np.maximum(az+sweep,r(-104)),e); x_=nrm(x_-nn*(.05*np.sin(HP))[:,None]); y_=np.cross(nn,x_)*side; z_=nrm(nn-y_*.09); q=obj(me,parent=par); anim(q,p,axes(x_,z_),(ln*scale,)*3)
         if vis is not None: hide(q,vis)
@@ -149,47 +149,49 @@ def wing(name,par,side,El,lag,F,shoulder,scale,mats,sweep=0.,vis=None,HP=None):
     for k in range(19): q=k/18; feather(Ms,.07+.585*q,.040-.018*q,mixf(-97+19*q**1.6,-98+5*q),.150+.050*q**1.5,-.0030-.0007*(18-k)-.0010*9)
 # ------------------------------------------------------------------ falcon
 def rootanim(name,P,M): o=obj(None,name); anim(o,P,M); return o
+PERCHED=np.maximum(R['perchL'],sm(27.72,27.98,T_)); GRIP=R['grip']; LOOK=sm(9.0,9.6,T_)*(1-sm(10.7,11.3,T_))     # the glance along the left wing: neck stretched up, wing raised
+def foot_at(sd):
+    """ball of the foot in the body frame: tucked, carrying, thrown forward, or standing on the cuff"""
+    tuck=np.array([sd*.040,-.12,-.215]); carry=np.array([sd*.044,.270,-.228]); thr=np.array([sd*.046,.305,-.191]); r_=R['reach'][:,None]; p=np.where(r_<.62,tuck+(carry-tuck)*(r_/.62),carry+(thr-carry)*((r_-.62)/.38))
+    pw=np.broadcast_to([-.27+sd*.034,.350,G0-.02+1.226+.079],(N,3)); pl=np.einsum('nji,nj->ni',R['body'],pw-R['eye']); p=p*(1-PERCHED[:,None])+pl*PERCHED[:,None]; p[:,2]+=.010*np.sin(R['phase'])*R['amp']*(1-PERCHED); return p
 def falcon():
     body=rootanim('body',R['eye'],R['body']); head=rootanim('head',R['eye'],R['head'])
-    ph,a,F=R['phase'],R['amp'],R['fold']; El=.18+.62*a*np.cos(ph)-.10*a-.25*F+.25*R['flare']; lag=.32*a*np.sin(ph); sw=np.radians(16*a*(-np.sin(ph)*.35-np.cos(ph)*.8)+20*R['flare'])
+    ph,a,F=R['phase'],R['amp'],R['fold']; El=.18+.62*a*np.cos(ph)-.10*a-.25*F+.25*R['flare']+.16*LOOK; lag=.32*a*np.sin(ph); sw=np.radians(16*a*(-np.sin(ph)*.35-np.cos(ph)*.8)+20*R['flare']+6*(1-F))
     mats=dict(prim=m_feather('prim',(.095,.060,.038),(.42,.29,.18),(.40,.29,.19),9,(.55,.44,.32),.42),sec=m_feather('sec',(.110,.068,.041),(.36,.24,.145),(.50,.37,.24),6,(.55,.44,.32),.35),skin=m_col('wingskin'),tone=(.115,.066,.036),edge=(.46,.30,.165),under=(.62,.53,.40),spot=(.13,.08,.045))
     vis=~(((T_<4.4)|(T_>28.9)))
-    for s in (-1,1): wing('WL' if s<0 else 'WR',body,s,El+.03*s*R['bank'],lag,F,(s*.066,.052,-.084),1.,mats,sw,vis)
+    for s in (-1,1): wing('WL' if s<0 else 'WR',body,s,El+.03*s*R['bank'],lag,F,np.stack([np.full(N,s*.066),.066-.02*LOOK,-.086-.075*LOOK],1),1.,mats,sw,vis)
     # breast and back: cream with brown drops in front, brown behind
     def trunk(u,a): u=np.asarray(u); q=np.interp(u,[0,.08,.25,.5,.75,.92,1],[.0008,.034,.060,.074,.060,.034,.010]); return np.stack([q*1.05*np.cos(a),.062-.367*u,q*np.sin(a)],-1)
     def bc(u,a,x,y): top=(np.sin(a)>.25)[:,None]; q=np.abs(y-.5)*2; d=np.exp(-((x-.70)/.15)**2-(q/.40)**2)[:,None]; rim=np.clip(np.maximum((q-.6)/.4,(x-.8)/.2),0,1)[:,None]; return np.where(top,np.array([.115,.066,.036])*(1-rim)+np.array([.46,.30,.165])*rim,np.array([.70,.62,.48])*(1-d)+np.array([.13,.08,.045])*d)
     uu,aa=np.meshgrid(np.linspace(0,1,20),np.linspace(0,2*np.pi,24,endpoint=False),indexing='ij'); core=((trunk(uu,aa)*[.95,1,.95]).reshape(-1,3),grid_faces(20,24,True),np.zeros((480,2)),np.full((480,3),(.35,.28,.2))); v,f,u,c=join([core,shingle(trunk,30,28,.075,.028,.0040,bc,6,0.,.98)])
-    o=obj(mesh('trunk',v,f,u,c,m_col('trunk')),parent=body); up_=np.maximum(sm(5.2,4.9,T_),sm(27.7,28.1,T_)); a=np.radians(12+52*up_); anim(o,np.stack([0*a,-.045-.012*up_+.004*sm(27.7,28.1,T_),-.112-.040*up_],1),frame(np.stack([0*a,np.cos(a),np.sin(a)],1)))
+    o=obj(mesh('trunk',v,f,u,c,m_col('trunk')),parent=body); up_=np.maximum(sm(5.2,4.9,T_),sm(27.7,28.1,T_)); a=np.radians(12+52*up_); anim(o,np.stack([0*a,-.045-.012*up_+.004*sm(27.7,28.1,T_),-.112-.040*up_-.075*LOOK],1),frame(np.stack([0*a,np.cos(a),np.sin(a)],1)))
     for k in range(12): q=(k-5.5)*.045; tl=obj(vane(f'tail{k}',mats['sec'],.075,.075,.85,.03,False,20,7),parent=o); tl.location=(np.sin(q)*.03,-.27,.004+.0012*abs(k-5.5)); tl.scale=(.17,)*3; tl.rotation_mode='XYZ'; tl.rotation_euler=(0,0,-np.pi/2+q*2.2)
     # beak, seen soft at the bottom of the view
     m,n=mat('beak'); y=n.xyz(n.n('ShaderNodeTexCoord').outputs['UV'])[0]; n.out(n.bsdf(n.mix(n.rng(y,.02,.16),(.30,.20,.05),n.mix(n.rng(y,.4,.95),(.085,.095,.11),(.012,.013,.017))),.6))
     s=np.linspace(0,1,22); C=np.stack([0*s,.006+.034*s-.005*s**4,-.0150-.0035*s-.012*s**3.2],1); v,f,u=loft(C,  .0056*(1-s**2.2)+.0004,.0050*(1-s**2.6)+.0004,24); obj(mesh('beak',v,f,u,mat=m),parent=head)
     # legs and feet
     yel=m_plain('footskin',(.62,.40,.055),.42,260,.35,.0009); blk=m_plain('claw',(.012,.011,.012),.18,90,.3,.0002); lea=m_plain('leather',(.17,.075,.030),.6,120,.3,.0008); brs,n=mat('brass'); n.out(n.bsdf((.78,.53,.20),.24,Metallic=1.)); fea=m_col('trouser')
-    g=R['grip']; cap=np.clip; perch=np.maximum(R['perchL'],sm(27.75,27.98,T_))
-    v,f,u=capsule((0,0,0),(1,0,0),1,1); bone={}
+    g=R['grip']; cap=np.clip; perch=PERCHED
     def seg(par,a,b,ra,rb,m,vis=None):
         v,f,u=capsule((0,0,0),(1.,0,0),ra,rb,16,7); return v,f,u
     for sd in (-1,1):
-        tuck=np.array([sd*.040,-.12,-.215]); carry=np.array([sd*.044,.250,-.178]); thr=np.array([sd*(.056),.300,-.128]); r_=R['reach'][:,None]; p=np.where(r_<.62,tuck+(carry-tuck)*(r_/.62),carry+(thr-carry)*((r_-.62)/.38))
-        pw=np.broadcast_to([-.27+sd*.034,.350,G0-.02+1.226+.0835],(N,3))       # on the cuff, world space
-        pl=np.einsum('nji,nj->ni',R['body'],pw-R['eye']); p=p*(1-perch[:,None])+pl*perch[:,None]; p[:,2]+=.012*np.sin(R['phase'])*R['amp']*(1-perch)
-        air=np.minimum(r_[:,0]/.62,1)*(1-perch); hip=np.stack([np.full(N,sd*.045),-.045+0*g,-.215-.075*air],1); hip=hip*(1-perch[:,None])+np.stack([np.full(N,sd*.040),np.where(T_<15,-.095,-.015),np.full(N,-.235)],1)*perch[:,None]; ank=p+np.stack([0*g,-.030-.026*air,.052-.076*air],1)
+        p=foot_at(sd); r_=R['reach'][:,None]
+        air=np.minimum(r_[:,0]/.62,1)*(1-perch); hip=np.stack([np.full(N,sd*.045),-.045+0*g,-.215-.075*air*(1-g)+.020*air*g],1); hip=hip*(1-perch[:,None])+np.stack([np.full(N,sd*.040),np.where(T_<15,-.095,-.015),np.full(N,-.235)],1)*perch[:,None]; ank=p+np.stack([0*g,-.030-.026*air*(1-g)-.026*air*g,.052-.076*air*(1-g)-.006*air*g],1)
         # foot frame: x sideways, y forward, z up in the body frame; pitches up when thrown at the prey
-        pit=np.where(perch>.5,0,np.radians(52)*sm(.62,1,R['reach'])*(1-perch)+np.radians(8)); up=np.broadcast_to([0,0,1.],(N,3)); fw=np.stack([np.full(N,sd*.10),np.cos(pit),np.sin(pit)],1); fw=nrm(fw)
-        ff=frame(fw)
+        pit=np.where(perch>.5,0,(np.radians(58)*(1-g)-np.radians(5)*g)*(1-perch)); up=np.broadcast_to([0,0,1.],(N,3)); fw=np.stack([np.full(N,sd*.10),np.cos(pit),np.sin(pit)],1); fw=nrm(fw)
+        ff=frame(fw,up=np.stack([sd*.47*g,0*g,np.ones(N)],1))       # closed feet tilt outwards to sit on a rounded back or cuff
         foot=obj(None,f'foot{sd}',body); anim(foot,p,ff)
         def bone_anim(mesh_,A,B,ref=(0,0,1.)): o=obj(mesh_,parent=body); d=B-A; anim(o,A,axes(d,np.broadcast_to(np.asarray(ref,float)+[0,.3,0],(N,3)))); return o
         v,f,u=capsule((0,0,0),(.060,0,0),.0068,.0064,18,7); bone_anim(mesh('tars',v,f,u,mat=yel),p+np.array([0,-.004,.004]),ank)
         for k in range(9): v,f,u=loft(np.array([[.004+k*.006,0,.0003],[.0072+k*.006,0,.0010],[.0098+k*.006,0,.0004]]),[.0066,.0072,.0066],[.0066,.0072,.0066],16); bone_anim(mesh('scute',v,f,u,mat=yel),p+np.array([0,-.004,.004]),ank)
-        def tr(u,a): u=np.asarray(u); q=.009+.015*np.sin(np.pi*np.clip(u,0,1)**.8)*(.5+.5*(1-u))+.004; q=q*np.sqrt(np.clip(u*9+.003,0,1)); return np.stack([(1-u)*.17-.01*(1-u)*0,q*np.cos(a),q*np.sin(a)],-1)
+        def tr(u,a): u=np.asarray(u); q=.0065+.0105*np.sin(np.pi*np.clip(u,0,1)**.8)*(.5+.5*(1-u))+.004; q=q*np.sqrt(np.clip(u*9+.003,0,1)); return np.stack([(1-u)*.17-.01*(1-u)*0,q*np.cos(a),q*np.sin(a)],-1)
         def tc(u,a,x,y): q=np.abs(y-.5); c=np.array([.66,.56,.43])*(1-.0*u[:,None]); return np.where(((q<.10)&(x>.35)&(x<.92))[:,None],[.10,.065,.042],c)*(1-.25*(x<.3))[:,None]
         o=bone_anim(mesh('trouser',*(lambda P:(P[0],P[1],P[2],P[3]))(shingle(tr,15,13,.17,.075,.0035,tc,3)),mat=fea),ank,hip+0.)
-        v,f,u=loft(np.stack([np.linspace(0,.16,9),0*np.arange(9),0*np.arange(9)],1),.008+.011*np.sin(np.linspace(.1,1,9)*3),.008+.011*np.sin(np.linspace(.1,1,9)*3),16); bone_anim(mesh('shank',v,f,u,mat=m_plain('shank',(.5,.42,.32),.9,90,.2,.001) if sd<0 else bpy.data.materials['shank']),ank,hip)
+        v,f,u=loft(np.stack([np.linspace(0,.16,9),0*np.arange(9),0*np.arange(9)],1),.005+.007*np.sin(np.linspace(.1,1,9)*3),.005+.007*np.sin(np.linspace(.1,1,9)*3),16); bone_anim(mesh('shank',v,f,u,mat=m_plain('shank',(.5,.42,.32),.9,90,.2,.001) if sd<0 else bpy.data.materials['shank']),ank,hip)
         for az,ln,nseg,w in ((4,.056,4,1.),(-34*sd,.040,3,1.02),(40*sd,.044,3,.92),(180-8*sd,.026,2,1.1)):   # toes: mid, inner, outer, hind
-            a=np.radians(-az); d0=np.array([np.sin(a),np.cos(a),0.]); A=np.broadcast_to(d0*.006,(N,3)).copy(); base=np.radians(22)*(1-g)-np.radians(6)*g; bend=np.radians(-(7+27*g)*(4/ (nseg+1))**.6); ang=base.copy(); l=ln/nseg
+            a=np.radians(-az); d0=np.array([np.sin(a),np.cos(a),0.]); A=np.broadcast_to(d0*.006,(N,3)).copy(); base=np.radians(22)*(1-g)+np.radians(20)*g; bend=np.radians(-(7+13*g)*(4/ (nseg+1))**.6); ang=base.copy(); l=ln/nseg
             for k in range(nseg+1):
-                claw=k==nseg; ll=.027*w if claw else l; dirv=d0*np.cos(ang)[:,None]+np.array([0,0,1.])*np.sin(ang)[:,None]; zz=-d0*np.sin(ang)[:,None]+np.array([0,0,1.])*np.cos(ang)[:,None]
+                claw=k==nseg; ang=ang-np.radians(24)*g*claw; ll=.027*w if claw else l; dirv=d0*np.cos(ang)[:,None]+np.array([0,0,1.])*np.sin(ang)[:,None]; zz=-d0*np.sin(ang)[:,None]+np.array([0,0,1.])*np.cos(ang)[:,None]
                 if claw: q=np.linspace(0,1,14); v,f,u=loft(np.stack([ll*np.sin(q*1.25)/.95,0*q,-ll*.62*(1-np.cos(q*1.45))],1),.0036*w*(1-q**1.25)+.0002,.0042*w*(1-q**1.2)+.0002,14,side=(0,1.,0)); mm=blk
                 else:
                     ra=.0060*w*(1-.10*k); P=[capsule((0,0,0),(ll,0,0),ra*.90,ra*.84,16,7),capsule((-.0012,0,0),(.0012,0,0),ra*1.06,ra*1.06,16,7),capsule((ll*.45,0,-ra*.55),(ll*.62,0,-ra*.55),ra*.80,ra*.76,12,6)]+[loft(np.array([[ll*q-.0012,0,.0003],[ll*q,0,.0009],[ll*q+.0013,0,.0003]]),[ra*.90,ra*.97,ra*.90],[ra*.93,ra*1.0,ra*.93],14) for q in (.15,.38,.61,.84)]; v,f,u,_=join(P); mm=yel
@@ -208,8 +210,11 @@ def falcon():
 HPH=np.cumsum(np.where(T_<TS+.35,5.0,0.0))/FPS*2*np.pi
 def houbara():
     i0=int(TS*FPS)+1; caught=T_>=TS; P=R['hp'].copy(); fl=R['hfly']; f=R['hf']+np.stack([0*fl,0*fl,(1-fl)*.12],1); M=frame(f)
-    hang=np.array([.0,.17,-.285]); wob=np.stack([.02*np.sin(T_*7),.015*np.sin(T_*5.3),.012*np.sin(T_*9)],1); Pc=R['eye']+mv(R['body'],hang)+wob*.6; end=np.array([-.415,.50,G0+1.08]); e=sm(27.55,28.0,T_)[:,None]; Pc=Pc*(1-e)+end*e; k=sm(TS,TS+.12,T_)[:,None]; P=np.where(caught[:,None],P[i0]*(1-k)*0+Pc*k+(1-k)*(R['eye']+mv(R['body'],[0,.40,-.26])),P)
-    lim=frame(mv(R['body'],[0,.93,-.36])); lim2=frame(np.broadcast_to([-.12,.10,-1.],(N,3)),up=(1.,0,0)); M=np.where((caught)[:,None,None],lim,M); M=np.where((T_>27.8)[:,None,None],lim2,M)
+    lim=frame(mv(R['body'],[0,.995,-.09]),up=R['body'][:,:,2]); lim2=frame(np.broadcast_to([-.12,.10,-1.],(N,3)),up=(1.,0,0))
+    mid=.5*(foot_at(-1)+foot_at(1)); e=sm(27.62,28.0,T_)[:,None]; free=np.array([0,.270,-.228]); mid=np.where(T_[:,None]>27.7,free,mid)
+    held=R['eye']+mv(R['body'],mid)-np.einsum('nij,j->ni',lim,np.array([0,.02,.092]))          # both feet rest on the rounded back
+    P=P+(held-P)*sm(TS-.35,TS-.02,T_)[:,None]; end=np.array([-.415,.40,G0+1.08]); P=np.where(caught[:,None],held*(1-e)+end*e,P); M=np.where(caught[:,None,None],lim,M)
+    q1,q2=quat(lim),quat(lim2); q2=q2*np.sign((q1*q2).sum(1,keepdims=True)+1e-9); qm=q1*(1-e)+q2*e; qm/=np.linalg.norm(qm,axis=1,keepdims=True); w_,x_,y_,z_=qm.T; Q=np.stack([np.stack([1-2*(y_*y_+z_*z_),2*(x_*y_-z_*w_),2*(x_*z_+y_*w_)],1),np.stack([2*(x_*y_+z_*w_),1-2*(x_*x_+z_*z_),2*(y_*z_-x_*w_)],1),np.stack([2*(x_*z_-y_*w_),2*(y_*z_+x_*w_),1-2*(x_*x_+y_*y_)],1)],1); M=np.where((T_>27.6)[:,None,None],Q,M)
     root=rootanim('houb',P,M); mm=m_col('plumage')
     # torso along +y (head end), about 62 cm long without the neck
     ys=np.array([.0,.06,.15,.30,.48,.65,.82,1.]); rr=np.array([.030,.055,.080,.098,.097,.080,.050,.016]); zz=np.array([.045,.032,.015,.0,-.004,.004,.014,.022])
@@ -261,7 +266,7 @@ def light_camera(w,h,spp):
     l=bpy.data.lights.new('sun','SUN'); l.energy=4.3; l.color=(1.,.72,.44); l.angle=np.radians(.6); o=obj(l,'sun'); o.rotation_quaternion=Vector((-SUN).tolist()).to_track_quat('-Z','Y')
     c=bpy.data.cameras.new('eye'); c.type='PANO'; c.panorama_type='FISHEYE_EQUISOLID'; c.fisheye_fov=np.radians(180); c.sensor_width=36; c.clip_start=.004; c.clip_end=20000; cam=obj(c,'eye'); sc.camera=cam
     q=R['head']; anim(cam,R['eye'],np.stack([q[...,0],q[...,2],-q[...,1]],-1)); c.fisheye_lens=18; fc(c,'sensor_width',None,72*np.sin(np.radians(R['half'])/2))   # zooms by sensor size: the fisheye lens length is capped at 100 mm
-    c.dof.use_dof=True; c.dof.aperture_fstop=5.6; near=np.clip(np.where(R['hood']>.05,1.,0)+sm(2.9,3.4,T_)*(1-sm(3.9,4.3,T_))+sm(28.2,28.6,T_),0,1); cc=np.where((T_>18.9)&(T_<20.6),1.,0); cc=gauss(cc,4); fd=1/(near/.62+cc/.45+(1-np.clip(near+cc,0,1))/30.); fc(c,'dof.focus_distance',None,fd); c.dof.aperture_fstop=5.; c.lens=18
+    c.dof.use_dof=True; c.dof.aperture_fstop=5.6; near=np.clip(np.where(R['hood']>.05,1.,0)+sm(2.9,3.4,T_)*(1-sm(3.9,4.3,T_))+sm(28.2,28.6,T_),0,1); cc=np.where((T_>18.9)&(T_<20.6),1.,0); cc=gauss(cc,4); fd=1/(near/.62+cc/.45+LOOK/.55+(1-np.clip(near+cc+LOOK,0,1))/30.); fc(c,'dof.focus_distance',None,fd); fc(c,'dof.aperture_fstop',None,5+9*LOOK); c.lens=18
     sc.render.engine='CYCLES'; bpy.ops.preferences.addon_enable(module='cycles'); p=bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type='METAL'; p.get_devices()
     for q in p.devices: q.use=q.type=='METAL'
     y=sc.cycles; y.device='GPU'; y.samples=spp; y.use_adaptive_sampling=True; y.adaptive_threshold=.02; y.use_denoising=True; y.denoiser='OPENIMAGEDENOISE'; y.denoising_use_gpu=True; y.max_bounces=5; y.diffuse_bounces=2; y.glossy_bounces=2; y.transmission_bounces=2; y.transparent_max_bounces=4; y.sample_clamp_indirect=5; y.caustics_reflective=False; y.caustics_refractive=False
