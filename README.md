@@ -2,6 +2,16 @@
 
 A 30-second film seen through the eyes of an Arabian hunting falcon: off a Bedouin falconer's arm, over the dunes, down onto a houbara bustard, and home again.
 
+## Falcon v2
+
+[Watch the new 1080p film](https://github.com/jamalxcode/falcon/raw/main/falcon_v2.mp4) · [Small preview](https://github.com/jamalxcode/falcon/raw/main/falcon_v2_preview.mp4) · [All 30 changes and build instructions](falcon_v2/README.md)
+
+The houbara makes a last-second turn. Follow the shadow over the dunes, listen for the return whistle, and watch the falcon transfer its catch to the falconer's hand.
+
+[![The new flight over the dunes](falcon_v2/stills/wing.jpg)](https://github.com/jamalxcode/falcon/raw/main/falcon_v2.mp4)
+
+## Original version
+
 **The film**
 
 - [Download the full film](https://github.com/jamalxcode/falcon/raw/main/falcon_view.mp4) (1920 × 1080, 30 fps, with sound, 71 MB)
