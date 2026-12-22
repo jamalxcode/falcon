@@ -35,7 +35,7 @@ phase=np.cumsum(fr)/FPS*2*np.pi; flare=smooth(26.7,27.4,t)*(1-smooth(28.0,28.5,t
 eye[:,2]-= .022*np.sin(phase+.6)*amp*(speed>3)
 # ---- feet: 0 tucked, 1 thrown forward; grip 0 open, 1 closed
 reach=keys(t,[(0,0),(18.4,0),(19.15,1),(19.55,1),(20.0,.62),(30,.62)])
-grip=keys(t,[(0,.75),(18.3,.8),(19.0,.05),(19.37,.05),(19.48,1),(30,1)])
+grip=keys(t,[(0,.75),(18.3,.8),(19.0,.05),(19.31,.05),(19.42,1),(30,1)])
 perchL=keys(t,[(0,1),(4.95,1),(5.0,0),(30,0)])
 # ---- hood: 1 = on; blink lids
 hood=keys(t,[(0,1),(.95,1),(1.75,0),(29.0,0),(29.55,1),(30,1)])

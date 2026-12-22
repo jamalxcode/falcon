@@ -83,9 +83,10 @@ def falconer():
     near=np.maximum(sm(2.4,2.7,T_)*(1-sm(5.5,6.2,T_)),sm(24,25,T_))[:,None]; bird=R['eye']-[0,0,G0-.02]-bedouin.HF
     for k,o in zip((-1,1),eyes): e=np.array([k*.0315,.0655,0]); g=nrm(np.einsum('nji,nj->ni',M,bird)-e); g=nrm(g*near+np.array([.05,1,.02])*(1-near)); g=nrm(g*[.8,1,.7]); anim(o,np.broadcast_to(e,(N,3)),frame(g))
 # ------------------------------------------------------------------ wings
-def vane(name,m,lead=.32,tail=.68,tipr=.5,curl=.06,mirror=False,nu=22,nv=9):
-    s=np.linspace(0,1,nu); w=np.linspace(-1,1,nv); p=np.clip(s/.10,0,1)**.6*np.clip((1-s)/(1-tipr*.55-.15),0,1)**.52; p=np.minimum(p,1); p[-1]=.02
-    y=np.where(w>0,w*lead,w*tail)[None]*p[:,None]*(1+.03*np.sin(s*23)[:,None]*np.abs(w)[None]); z=-curl*s[:,None]**2-.10*(w[None]**2)*p[:,None]; x=np.repeat(s[:,None],nv,1)-.05*np.abs(w)[None]*p[:,None]
+def vane(name,m,lead=.32,tail=.68,tipr=.5,curl=.06,mirror=False,nu=22,nv=9,cap=None):
+    s=np.linspace(0,1,nu); s=s if cap is None else 1-(1-s)**1.6; w=np.linspace(-1,1,nv); p=np.clip(s/.10,0,1)**.6*np.clip((1-s)/(1-tipr*.55-.15),0,1)**.52; p=np.minimum(p,1); p[-1]=.02
+    if cap: p=np.clip(s/.10,0,1)**.6*np.sqrt(np.clip(1-(np.clip(s-1+cap,0,1)/cap)**2,0,1)); p[-1]=.01        # a properly round end
+    y=np.where(w>0,w*lead,w*tail)[None]*p[:,None]*(1+.03*np.sin(s*23)[:,None]*np.abs(w)[None]); z=-curl*s[:,None]**2-.10*(w[None]**2)*p[:,None]; x=np.repeat(s[:,None],nv,1)-(.05 if cap is None else 0.)*np.abs(w)[None]*p[:,None]
     v=np.stack([x,y,z],-1).reshape(-1,3); f=grid_faces(nu,nv)[:,::-1]
     if mirror: v[:,1]*=-1; f=f[:,::-1]
     return mesh(name,v,f,np.stack([x,np.repeat(w[None]*.5+.5,nu,0)],-1).reshape(-1,2),mat=m)
@@ -141,7 +142,7 @@ def wing(name,par,side,El,lag,F,shoulder,scale,mats,sweep=0.,vis=None,HP=None):
         for a in range(4): fc(ao,pth+'rotation_quaternion',a,qn[:,a])
     if vis is not None: hide(o,vis)
     # ---- flight feathers, all seated under the same surface
-    Mp=vane(name+'prim',mats['prim'],.060,.125,.60,.05,side<0,30,9); Ms=vane(name+'sec',mats['sec'],.15,.20,.45,.07,side<0,30,11)
+    Mp=vane(name+'prim',mats['prim'],.060,.125,1.05,.05,side<0,44,11,.20); Ms=vane(name+'sec',mats['sec'],.15,.20,1.25,.07,side<0,44,13,.24)
     def feather(me,u,back,az,ln,off):
         p,ch,n_,e=at(u); nn=n_; p=p+ch*(back*scale)+nn*(off*scale); x_=D(np.maximum(az+sweep,r(-104)),e); x_=nrm(x_-nn*(.05*np.sin(HP))[:,None]); y_=np.cross(nn,x_)*side; z_=nrm(nn-y_*.09); q=obj(me,parent=par); anim(q,p,axes(x_,z_),(ln*scale,)*3)
         if vis is not None: hide(q,vis)
@@ -213,7 +214,7 @@ def houbara():
     lim=frame(mv(R['body'],[0,.995,-.09]),up=R['body'][:,:,2]); lim2=frame(np.broadcast_to([-.12,.10,-1.],(N,3)),up=(1.,0,0))
     mid=.5*(foot_at(-1)+foot_at(1)); e=sm(27.62,28.0,T_)[:,None]; free=np.array([0,.270,-.228]); mid=np.where(T_[:,None]>27.7,free,mid)
     held=R['eye']+mv(R['body'],mid)-np.einsum('nij,j->ni',lim,np.array([0,.02,.092]))          # both feet rest on the rounded back
-    P=P+(held-P)*sm(TS-.35,TS-.02,T_)[:,None]; end=np.array([-.415,.40,G0+1.08]); P=np.where(caught[:,None],held*(1-e)+end*e,P); M=np.where(caught[:,None,None],lim,M)
+    P=P+(held-P)*sm(TS-.22,TS-.01,T_)[:,None]; end=np.array([-.415,.40,G0+1.08]); P=np.where(caught[:,None],held*(1-e)+end*e,P); M=np.where(caught[:,None,None],lim,M)
     q1,q2=quat(lim),quat(lim2); q2=q2*np.sign((q1*q2).sum(1,keepdims=True)+1e-9); qm=q1*(1-e)+q2*e; qm/=np.linalg.norm(qm,axis=1,keepdims=True); w_,x_,y_,z_=qm.T; Q=np.stack([np.stack([1-2*(y_*y_+z_*z_),2*(x_*y_-z_*w_),2*(x_*z_+y_*w_)],1),np.stack([2*(x_*y_+z_*w_),1-2*(x_*x_+z_*z_),2*(y_*z_-x_*w_)],1),np.stack([2*(x_*z_-y_*w_),2*(y_*z_+x_*w_),1-2*(x_*x_+y_*y_)],1)],1); M=np.where((T_>27.6)[:,None,None],Q,M)
     root=rootanim('houb',P,M); mm=m_col('plumage')
     # torso along +y (head end), about 62 cm long without the neck
