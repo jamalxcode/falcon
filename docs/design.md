@@ -20,5 +20,6 @@
 
 ## Links
 - [Squirrel View](https://github.com/Zambrini/squirrel-view-opus-5-6), the film that prompted this one
+- [The squirrel film on X](https://x.com/DanielZambrini/status/2135352552531108343), posted by Daniel Zambrini
 - [Blender](https://www.blender.org)
 - [FFmpeg](https://ffmpeg.org)

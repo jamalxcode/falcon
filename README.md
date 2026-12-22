@@ -47,7 +47,11 @@ The first makes a 640 × 360 preview. The second makes the 1920 × 1080 film as 
 
 ## Inspiration and credits
 
-This film was inspired by **[Squirrel View](https://github.com/Zambrini/squirrel-view-opus-5-6)** by [Zambrini](https://github.com/Zambrini), a 30-second film of an oak wood seen through the eyes of a red squirrel, made with Claude Opus 5.6. It takes from it:
+This film was inspired by **[Squirrel View](https://github.com/Zambrini/squirrel-view-opus-5-6)** by [Zambrini](https://github.com/Zambrini), a 30-second film of an oak wood seen through the eyes of a red squirrel, made with Claude Opus 5.6.
+
+**Watch the squirrel film:** [Daniel Zambrini's post on X](https://x.com/DanielZambrini/status/2135352552531108343)
+
+This film takes from it:
 
 - the idea of a 30-second film through an animal's eyes, with a wide fisheye view
 - making everything from code: Python for the models and movement, Blender Cycles for the picture, and synthesised sound
