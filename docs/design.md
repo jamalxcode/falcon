@@ -5,7 +5,7 @@
 - **Format:** 30 seconds, 1920 × 1080, 30 fps, rendered in Blender Cycles.
 - **Prey:** a houbara bustard, the traditional quarry of Arabian falconry. No gore.
 
-## Planned
+## In the film
 - **Opening and ending:** the falcon's leather hood (burqa) lifts at the start and comes down at the end.
 - **Light:** low sunrise sun, long dune shadows, warm haze.
 - **Falconer:** an open, weathered face with stubble, a red-and-white shemagh wrapped round the head, black agal, olive thobe with a band collar, a leather glove and a woven cuff (mangalah). The dress follows a reference photo; the face is invented.
@@ -20,6 +20,7 @@
 - The wings sit further forward than on a real bird, so they can be seen.
 
 ## Links
+- [Falcon View](https://github.com/jamalxcode/falcon), this project, and [the finished film](https://github.com/jamalxcode/falcon/raw/main/falcon_view.mp4)
 - [Squirrel View](https://github.com/Zambrini/squirrel-view-opus-5-6), the film that prompted this one
 - [The squirrel film on X](https://x.com/DanielZambrini/status/2135352552531108343), posted by Daniel Zambrini
 - [Blender](https://www.blender.org)

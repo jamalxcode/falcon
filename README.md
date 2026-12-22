@@ -2,7 +2,10 @@
 
 A 30-second film seen through the eyes of an Arabian hunting falcon: off a Bedouin falconer's arm, over the dunes, down onto a houbara bustard, and home again.
 
-**Watch the film:** [falcon_view.mp4](falcon_view.mp4) (1920 × 1080, 30 fps, with sound). There is also a smaller [preview](falcon_preview.mp4) from just before the last fixes.
+**The film**
+
+- [Download the full film](https://github.com/jamalxcode/falcon/raw/main/falcon_view.mp4) (1920 × 1080, 30 fps, with sound, 71 MB)
+- [Download the small preview](https://github.com/jamalxcode/falcon/raw/main/falcon_preview.mp4) (640 × 360, made just before the last fixes to the claws and wing feathers)
 
 | | |
 |---|---|
@@ -66,6 +69,12 @@ This film takes from it:
 - the Blender helper layer: `src/bl.py` closely follows the structure of that project's `src/bl.py`, especially its shader-node helper
 
 The story, flight, desert, falconer, falcon and houbara are this project's own.
+
+## Links
+
+- [This project](https://github.com/jamalxcode/falcon)
+- [Squirrel View code](https://github.com/Zambrini/squirrel-view-opus-5-6) and [the squirrel film on X](https://x.com/DanielZambrini/status/2135352552531108343)
+- [Blender](https://www.blender.org) and [FFmpeg](https://ffmpeg.org), the tools used
 
 ## Notes
 

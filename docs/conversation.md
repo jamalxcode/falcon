@@ -55,3 +55,11 @@ Zambrini/squirrel-view-opus-5-6 (→ github.com)
 **User:** Fix and render
 
 **Claude:** Made the claws close on contact, rounded the feather tips, and rendered the full film at 1080p.
+
+**User:** can the full quality be posted on twitter ?
+
+**Claude:** Yes, the file should fit X's limits as it is, though X compresses every video again. Suggested uploading the full-quality file from a computer browser, and drafted a post crediting Squirrel View.
+
+**User:** update repo with readme and updated links
+
+**Claude:** Added direct download links and a links section to the README, and brought the design notes up to date.
