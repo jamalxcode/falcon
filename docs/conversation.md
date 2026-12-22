@@ -1,0 +1,21 @@
+# Conversation
+
+The user's messages are word for word. Claude's replies are shortened.
+
+**User:** can i do an arabian falcon flying of the arm of a beduin, video
+
+similar to the squirel here ?
+
+[Zambrini/squirrel-view-opus-5-6](https://github.com/Zambrini/squirrel-view-opus-5-6)
+
+i want a 30 second representation of the falcon, catching its prey and returning to the beduin. Dont do it, jsut tell me if its possible and the time needed
+
+**Claude:** Possible, in about 4 to 7 hours in total: 1 to 2 hours to write and test, and 3 to 5 hours of rendering. The squirrel film took about 16 seconds a frame on an M3 Pro. Three views were offered: through the falcon's eyes (closest to the squirrel film), from outside (harder), or a mix (Claude's pick). Suggested story: launch at sunrise, climb over the dunes, dive, catch, return to the arm. Suggested prey: a houbara bustard. Which view?
+
+**User:** Falcon's-eye
+
+**Claude:** Started building, with test frames to be shown before the long render. Wrote the terrain and the flight path.
+
+**User:** save any files here https://github.com/jamalxcode/falcon including readme, our convo and links and design ideas
+
+**Claude:** Set up this repository.
