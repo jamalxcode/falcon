@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Rebuilds the film from the code in src/. Needs Blender 5.3 (as "blender") and ffmpeg.
 #   ./make.sh preview   640 x 360   (about 15 minutes on an M3 Max)
-#   ./make.sh           1920 x 1080 (about 70 minutes on an M3 Max, estimated from test frames)
+#   ./make.sh           1920 x 1080 (a little over an hour on an M3 Max)
 # It can be stopped and started again: finished frames in build/ are kept. Delete build/ after changing the code.
 set -e
 cd "${0:A:h}/src"; B=../build; mkdir -p $B; bl() { blender -b --factory-startup -P "$@" }

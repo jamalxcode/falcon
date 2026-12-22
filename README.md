@@ -2,7 +2,12 @@
 
 A 30-second film seen through the eyes of an Arabian hunting falcon: off a Bedouin falconer's arm, over the dunes, down onto a houbara bustard, and home again.
 
-**Status: preview stage.** The scene, flight and sound are complete, and there is a low-resolution preview with sound: [falcon_preview.mp4](falcon_preview.mp4). The full 1080p render has not been made yet.
+**Watch the film:** [falcon_view.mp4](falcon_view.mp4) (1920 × 1080, 30 fps, with sound). There is also a smaller [preview](falcon_preview.mp4) from just before the last fixes.
+
+| | |
+|---|---|
+| ![The falconer](docs/stills/falconer.jpg) | ![Along the wing](docs/stills/wing.jpg) |
+| ![The catch](docs/stills/catch.jpg) | ![Landing on the cuff](docs/stills/landing.jpg) |
 
 Everything is made by the code in `src/`, with no photos, downloaded models, stock sounds or generative video.
 
@@ -32,7 +37,7 @@ You need Blender 5.3 and ffmpeg. Everything runs in Blender's own Python, so the
 ./make.sh
 ```
 
-The first makes a 640 × 360 preview. The second makes the 1920 × 1080 film as `falcon_view.mp4`. On an M3 Max, test frames at full size took about 4 to 5 seconds each, so the full film should take about 70 minutes.
+The first makes a 640 × 360 preview. The second makes the 1920 × 1080 film as `falcon_view.mp4`. On an M3 Max the full film took a little over an hour to render.
 
 ## Code
 
