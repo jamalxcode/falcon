@@ -6,7 +6,8 @@
 set -e
 cd "${0:A:h}/src"; B=../build; mkdir -p $B; bl() { blender -b --factory-startup -P "$@" }
 if [[ $1 == preview ]]; then W=640 S=20 D=prev OUT=../falcon_preview.mp4; else W=1920 S=40 D=full OUT=../falcon_view.mp4; fi
-for p in robe cloak scarf wrap hands; do [[ -f $B/man_$p.npz ]] || bl man.py -- $p; done      # scarf needs robe and cloak first
+for p in robe scarf hands; do [[ -f $B/man_$p.npz ]] || bl man.py -- $p; done      # the scarf needs the robe first
+[[ -f $B/face.npz ]] || bl face.py
 for n in {1..40}; do s=0; bl render.py -- $B/$D $W $S 0:900 100 || s=$?; (( s == 3 )) || break; done; (( s == 0 ))
 bl post.py -- $B/$D $B/${D}_jpg
 bl audio.py -- $B/audio.wav

@@ -12,9 +12,9 @@ def dump(o,key):
     d=bpy.context.evaluated_depsgraph_get(); e=o.evaluated_get(d); me=e.to_mesh(); v=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',v); me.calc_loop_triangles(); f=np.empty(len(me.loop_triangles)*3,np.int32); me.loop_triangles.foreach_get('vertices',f); OUT[key+'_v']=v.reshape(-1,3); OUT[key+'_f']=f.reshape(-1,3); print('@@',key,len(me.vertices),OUT[key+'_v'].min(0).round(2),OUT[key+'_v'].max(0).round(2)); e.to_mesh_clear()
 cap=lambda a,b,r,q=None:capsule(a,b,r,q or r)
 H=np.array([0,.02,1.63])                                   # head centre; the man faces +y
-EL=np.array([-.27,.08,1.13]); WR=np.array([-.27,.38,1.235]); SHL=np.array([-.19,-.02,1.42]); SHR=np.array([.19,-.02,1.42]); ER=np.array([.27,-.03,1.12]); WRR=np.array([.20,.16,.95])
+EL=np.array([-.27,.08,1.13]); WR=np.array([-.27,.38,1.235]); SHL=np.array([-.178,-.02,1.385]); SHR=np.array([.178,-.02,1.385]); ER=np.array([.27,-.03,1.12]); WRR=np.array([.20,.16,.95])
 # inner body used only as the collider
-body=remesh('body',[cap((0,-.01,.95),(0,-.01,1.34),.155,.165),cap(SHL,SHR,.075 if PART=='robe' else .105),cap((0,-.01,1.4),H-[0,0,.05],.062),cap((-.09,0,.05),(-.09,0,.95),.085,.12),cap((.09,.03,.05),(.09,0,.95),.085,.12),cap(SHL,EL,.055,.048),cap(EL,WR,.047,.036),cap(SHR,ER,.055,.048),cap(ER,WRR,.047,.036)],.016)
+body=remesh('body',[cap((0,-.01,.95),(0,-.01,1.28),.150,.150),cap((0,-.012,1.425),SHL,.050 if PART=='robe' else .078,.056 if PART=='robe' else .084),cap((0,-.012,1.425),SHR,.050 if PART=='robe' else .078,.056 if PART=='robe' else .084),cap((0,-.01,1.4),H-[0,0,.05],.062),cap((-.09,0,.05),(-.09,0,.95),.085,.12),cap((.09,.03,.05),(.09,0,.95),.085,.12),cap(SHL,EL,.055,.048),cap(EL,WR,.047,.036),cap(SHR,ER,.055,.048),cap(ER,WRR,.047,.036)],.016)
 # head with brow, nose and eye sockets; the lower face is under the scarf
 head=remesh('head',[ell(H+[0,-.012,.02],(.077,.098,.105)),ell(H+[0,.03,-.045],(.058,.062,.075)),cap(H+[0,.082,.012],H+[0,.108,-.026],.0095,.0155),cap(H+[-.044,.056,.026],H+[-.014,.079,.027],.0105,.0115),cap(H+[.014,.079,.027],H+[.044,.056,.026],.0115,.0105),cap(H+[-.014,.079,.027],H+[.014,.079,.027],.0112),cap(H+[-.047,.052,-.022],H+[-.018,.072,-.026],.013),cap(H+[.018,.072,-.026],H+[.047,.052,-.022],.013)],.0042,5)
 if PART=='hands': dump(head,'head')
@@ -32,9 +32,9 @@ bpy.ops.object.effector_add(type='WIND',location=(1,2,1)); w=bpy.context.object;
 hang=lambda q,c,r0,r1,m=90,k=80:loft(np.array(c),np.linspace(r0[0],r1[0],len(c)),np.linspace(r0[1],r1[1],len(c)),m)
 if PART=='robe':
     # thobe
-    rb=remesh('robe',[capsule((0,0,.22),(0,-.01,1.32),.255,.185,40),capsule((0,0,.12),(0,0,.5),.27,.24,40),cap(SHL,SHR,.092),cap((0,-.01,1.38),(0,0,1.47),.080),cap(SHL,EL,.078,.082),cap(EL,WR-[0,.05,.01],.080,.072),cap(SHR,ER,.078,.082),cap(ER,WRR,.080,.080)],.0125,5)
+    rb=remesh('robe',[capsule((0,0,.22),(0,-.01,1.27),.250,.168,40),capsule((0,0,.12),(0,0,.5),.27,.24,40),cap((0,-.012,1.435),SHL,.066,.074),cap((0,-.012,1.435),SHR,.066,.074),cap((0,-.01,1.38),(0,0,1.46),.080,.072),cap(SHL,EL,.078,.082),cap(EL,WR-[0,.05,.01],.080,.072),cap(SHR,ER,.078,.082),cap(ER,WRR,.080,.080)],.0125,5)
     rb.data.materials.clear(); v=np.array([p.co for p in rb.data.vertices]); v[:,2]=np.maximum(v[:,2],.03); rb.data.vertices.foreach_set('co',v.astype(np.float32).ravel())
-    robe=cloth(rb,lambda v:np.maximum((v[:,2]>1.44)*1.,((v[:,1]>.315)&(v[:,0]<-.18))*1.),.10,.25,.35,55,key='robe')
+    robe=cloth(rb,lambda v:np.maximum((v[:,2]>1.425)*1.,((v[:,1]>.315)&(v[:,0]<-.18))*1.),.035,.3,.9,45,key='robe')
 if PART=='cloak':
     q=np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../build/man_robe.npz')); collide(obj(mesh('robe',q['robe_v'],q['robe_f'])),.006)
     # cloak (bisht): an open-fronted sheet over both shoulders, hanging behind the arms
@@ -48,13 +48,13 @@ if PART=='cloak':
     cloak=cloth(cl,lambda v:(v[:,2]>1.505)*1.,.02,.35,.8,50,key='cloak'); 
 if PART=='scarf':
     # headscarf (ghutra): shell over the crown and shoulders with the face left open, bound by the agal
-    th=np.linspace(np.radians(90+58),np.radians(90+360-58),130); V=[]
+    th=np.linspace(np.radians(90+112),np.radians(90+360-80),130); V=[]
     for q in np.r_[np.linspace(.004,.2,20)[:-1],np.linspace(.2,1,80)]:
         if q<.42: p=q/.42*np.pi*.5; r=np.sin(p); rx,ry,zz=.092*r,.116*r,H[2]+.02+.122*np.cos(p); 
         else: p=(q-.42)/.58; rx,ry,zz=.092+.27*smooth(.12,.9,p),.116+.15*smooth(.2,.9,p),H[2]+.02-.085*min(1,p/.45)-.04*smooth(.4,.8,p)-.20*max(0,p-.6)/.4
         open_=smooth(.345,.46,q); A=np.linspace(np.radians(90),np.radians(450),130)*(1-open_)+th*open_
         V.append(np.stack([rx*np.cos(A),ry*np.sin(A)-.008,np.full(130,zz)],1))
-    for k in ('robe','cloak'):
+    for k in ('robe',):
         q=np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'../build/man_{k}.npz')); collide(obj(mesh(k,q[k+'_v'],q[k+'_f'])),.008)
     V=np.array(V); sf=obj(mesh('scarf',V[19:].reshape(-1,3),grid_faces(80,130))); OUT['crown_v']=V[:20].reshape(-1,3); q_=grid_faces(20,130); OUT['crown_f']=np.vstack([q_[:,[0,1,2]],q_[:,[0,2,3]]])
     scarf=cloth(sf,lambda v:(v[:,2]>H[2]+.055)*1.,.03,.2,.25,55,key='scarf',selfc=False)

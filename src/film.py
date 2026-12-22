@@ -2,7 +2,7 @@
 import numpy as np
 from world import *
 t=np.arange(N)/FPS; G0=float(height(0.,0.))
-PERCH=np.array([-.27,.44,G0+1.64]); LAND=np.array([-.25,.66,G0+1.67]); FACE=np.array([0.,.10,G0+1.63])
+PERCH=np.array([-.27,.44,G0+1.655]); LAND=np.array([-.26,.465,G0+1.675]); FACE=np.array([0.,.08,G0+1.655])
 TL,TS,TC,TT=5.0,19.4,23.2,27.9            # launch, strike, blink cut, touch-down
 gz=lambda x,y,h:(x,y,float(height(x,y))+h)
 # ---- houbara
@@ -44,14 +44,14 @@ lid=np.clip(pulse(2.15)+pulse(4.35)+pulse(12.35)+pulse(17.2,.07,.0)*.0+pulse(TC,
 # ---- gaze
 def toward(p): return nrm(p-eye)
 fwd=nrm(bf+np.where(perched,-.10,-.10)[:,None]*[0,0,1.])
-G=[('f',0),('f',1.9),('l',2.45),('l',2.75),('m',3.35),('m',3.95),('f',4.5),('f',8.6),('b',9.5),('b',10.6),('f',11.6),('p',12.7),('p',19.2),('c',19.55),('c',20.1),('f',20.9),('f',23.1),('w',23.3),('w',27.2),('g',27.5),('g',27.95),('m',28.55),('m',30)]
-tg={'f':fwd,'l':nrm(np.broadcast_to([-.75,.66,-.16],(N,3))),'m':toward(FACE+[0,.02,-.01]),'b':nrm(bf*.8+np.array([-.45,-.25,-.45])),'p':toward(hp+[0,0,.05]),'c':nrm(bf+[0,0,-.55]),'w':toward(np.array([-.05,.15,G0+1.40])),'g':toward(np.array([-.24,.42,G0+1.36]))}
+G=[('f',0),('f',1.9),('l',2.45),('l',2.75),('m',3.35),('m',3.95),('f',4.5),('f',8.6),('b',9.5),('b',10.6),('f',11.6),('p',12.7),('p',19.2),('c',19.55),('c',20.1),('d',20.7),('d',23.1),('w',23.3),('w',27.2),('g',27.5),('g',27.95),('m',28.55),('m',30)]
+tg={'f':fwd,'l':nrm(np.broadcast_to([-.75,.66,-.16],(N,3))),'m':toward(FACE+[0,.02,-.01]),'b':nrm(bf*.8+np.array([-.45,-.25,-.45])),'p':toward(hp+[0,0,.05]),'c':nrm(bf+[0,0,-.55]),'d':nrm(nrm(bf*[1,1,.3])+[0,0,-.46]),'w':toward(np.array([-.05,.15,G0+1.40])),'g':toward(np.array([-.255,.30,G0+1.33]))}
 T=np.array([k[1] for k in G]); i=np.clip(np.searchsorted(T,t,'right')-1,0,len(T)-2); u=np.clip((t-T[i])/(T[i+1]-T[i]),0,1); u=u*u*u*(u*(u*6-15)+10)
 ga=np.stack([tg[G[a][0]][n] for n,a in enumerate(i)]); gb=np.stack([tg[G[a+1][0]][n] for n,a in enumerate(i)]); gaze=nrm(ga*(1-u[:,None])+gb*u[:,None])
 gaze=nrm(np.where(cut[:,None],gauss(np.where(cut[:,None],gaze,gaze[int(TC*FPS)]),1.5),gauss(np.where(cut[:,None],gaze[int(TC*FPS)-1],gaze),1.5)))
 shake=keys(t,[(0,0),(14.6,0),(16.8,.005),(17.4,.007),(18.2,.002),(19.35,.002),(19.45,.022),(20.1,.003),(21,0),(30,0)])
 rng=np.random.default_rng(4); jit=gauss(rng.normal(size=(N,3)),1.)*2; gaze=nrm(gaze+jit*shake[:,None])
-roll=bank*.62+jit[:,0]*shake*1.2; HEAD=frame(gaze,roll=roll)
+roll=bank*(.62-.27*smooth(20.3,21.,t)*(t<TC))+jit[:,0]*shake*1.2; HEAD=frame(gaze,roll=roll)
 half=keys(t,[(0,56),(12.55,58),(13.3,1.25),(13.95,1.15),(14.45,50),(15.2,58),(16.8,66),(18.2,58),(30,56)])   # half horizontal field, degrees
 R=dict(t=t,eye=eye,v=v,speed=speed,body=BODY,head=HEAD,half=half,fold=fold,phase=phase,amp=amp,flare=flare,reach=reach,grip=grip,perchL=perchL,hood=hood,lid=lid,hp=hp,hf=hf,hfly=HOUB_FLY,cut=cut,bank=bank,shake=shake,fr=fr)
 if __name__=='__main__':

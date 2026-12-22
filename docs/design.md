@@ -8,7 +8,8 @@
 ## Planned
 - **Opening and ending:** the falcon's leather hood (burqa) lifts at the start and comes down at the end.
 - **Light:** low sunrise sun, long dune shadows, warm haze.
-- **Falconer:** robe and headscarf wrapped across the face, a leather glove and a woven cuff (mangalah). Covering the face and hands also avoids what this method does worst.
+- **Falconer:** an open, weathered face with stubble, a red-and-white shemagh wrapped round the head, black agal, olive thobe with a band collar, a leather glove and a woven cuff (mangalah). The dress follows a reference photo; the face is invented.
+- **Wings:** one continuous surface that bends along sixteen ribs, with every feather seated on it. Brown with tawny edges above, cream with brown spots below.
 - **Falcon:** wing feathers at the edges of the view, beak tip, yellow feet, leather jesses and bells.
 - **Falcon sight:** the lens narrows sharply to pick out the prey, then widens in the dive.
 - **Hidden cut:** a blink at 23.2 s shortens the flight home.

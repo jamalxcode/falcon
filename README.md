@@ -39,7 +39,9 @@ The first makes a 640 × 360 preview. The second makes the 1920 × 1080 film as 
 - `src/film.py`: the performance, meaning eye path, gaze, wings, feet, hood, blinks and the houbara's flight
 - `src/world.py`: dune heights, sun position and maths helpers
 - `src/scene.py`: desert, falconer, falcon, houbara, light and camera
-- `src/man.py`: the falconer's clothing, draped by cloth simulation
+- `src/bedouin.py`: the falconer, with his shemagh, agal, thobe, eyes and woven cuff
+- `src/face.py`: his face, sculpted from smooth-blended shapes, with stubble and brows
+- `src/man.py`: his thobe and the hanging headcloth, draped by cloth simulation
 - `src/render.py`: renders the frames
 - `src/post.py`: exposure, sun glare, eyelids, tone and grain
 - `src/audio.py`: wind, wingbeats, bells, strike and landing, synthesised from the same flight

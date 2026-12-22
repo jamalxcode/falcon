@@ -35,3 +35,15 @@ Zambrini/squirrel-view-opus-5-6 (→ github.com)
 **User:** show me the preview when its done
 
 **Claude:** Sent the 30-second preview.
+
+**User:** *(with a photo of a falconer and his falcon)* have the beduin look like this, also wings are disjointed, fix them
+
+**Claude:** Restyled the falconer after the photo's dress and overall look, with a face of his own rather than the real man's, and kept the stock photo out of this repository. Rebuilt the wings as one continuous surface.
+
+**User:** addd this x post also as a refrence to show the squirel video in readme https://x.com/DanielZambrini/status/2135352552531108343
+
+**Claude:** Added the link to the README and the design notes.
+
+**User:** show me the new preview when its done
+
+**Claude:** Sent the second preview.
