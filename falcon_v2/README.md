@@ -1,6 +1,8 @@
 # Falcon v2
 
-[Watch the full film](https://github.com/jamalxcode/falcon/raw/main/falcon_v2.mp4) · [Small preview](https://github.com/jamalxcode/falcon/raw/main/falcon_v2_preview.mp4) · [Original film](https://github.com/jamalxcode/falcon/raw/main/falcon_view.mp4)
+[Download v2 in 1080p](https://github.com/jamalxcode/falcon/raw/main/falcon_v2.mp4) · [Small preview](https://github.com/jamalxcode/falcon/raw/main/falcon_v2_preview.mp4) · [Original film](https://github.com/jamalxcode/falcon/raw/main/falcon_view.mp4)
+
+[Compare both cuts](../README.md#watch-both-films) · [Design notes](../docs/design.md) · [V2 conversation](../docs/conversation.md#falcon-v2)
 
 One sunrise, 30 seconds and a single viewpoint. Look left on the climb, watch the houbara change direction at 18 seconds, then listen for the whistle across the blink on the way home.
 
@@ -22,7 +24,7 @@ The build generates the rig and cloth, exports Blender's evaluated geometry for 
 
 The repository includes a compact 1080p distribution encode (9.8 MB). The default local build puts the higher-bitrate master at the same filename. To also generate the compact encode from the same lossless frames, use `WEB_COPY=1 ./falcon_v2/make.sh`. The smaller copy goes to `falcon_v2/build/web/falcon_v2.mp4`.
 
-For a quick, separate 640 × 360 draft, run `./falcon_v2/make.sh preview`. This rewrites only the v2 preview. Run the full command again to refresh both movies. Set `BLENDER`, `PYTHON`, `CXX` or `OMP_NUM_THREADS` to override the executables or worker count. The renderer prefers Embree development headers. Without them the fallback assumes the standard x86-64 Embree 4 runtime ABI with a single instance level.
+For a quick, separate 640 × 360 draft, run `./falcon_v2/make.sh preview`. This rewrites only the v2 preview. Run the full command again to regenerate the v2 master and its preview. The original film and preview stay untouched. Set `BLENDER`, `PYTHON`, `CXX` or `OMP_NUM_THREADS` to override the executables or worker count. The renderer prefers Embree development headers. Without them the fallback assumes the standard x86-64 Embree 4 runtime ABI with a single instance level.
 
 ## What changed
 
@@ -41,7 +43,7 @@ See [the performance](src/film.py) and [the bird rigs](src/birds.py).
 ### Eyes and attention
 
 8. The zoom interpolates magnification in log space and opens with the remaining distance.
-9. Local contrast and peripheral softness follow the houbara's projected position.
+9. The image brightens around the houbara while the edges of the view soften.
 10. Head roll follows a damped portion of body roll. The gaze crosses the short arc between targets.
 11. A translucent third eyelid sweeps across the view during the dive.
 12. Focus follows measured distance to the falconer, moving quarry and cuff.

@@ -1,92 +1,58 @@
 # Falcon View
 
-A 30-second film seen through the eyes of an Arabian hunting falcon: off a Bedouin falconer's arm, over the dunes, down onto a houbara bustard, and home again.
+A Bedouin falconer lifts the leather hood. For the next 30 seconds you see through the eyes of an Arabian falcon as it leaves the glove, hunts a houbara bustard over the dunes and flies home.
 
-## Falcon v2
+## Watch both films
 
-[Watch the new 1080p film](https://github.com/jamalxcode/falcon/raw/main/falcon_v2.mp4) · [Small preview](https://github.com/jamalxcode/falcon/raw/main/falcon_v2_preview.mp4) · [All 30 changes and build instructions](falcon_v2/README.md)
+| [Falcon View · Original](https://github.com/jamalxcode/falcon/raw/main/falcon_view.mp4) | [Falcon v2 · Second cut](https://github.com/jamalxcode/falcon/raw/main/falcon_v2.mp4) |
+| --- | --- |
+| [![Original view across the falcon's left wing](docs/stills/wing.jpg)](https://github.com/jamalxcode/falcon/raw/main/falcon_view.mp4) | [![The same glance during the glide in v2](falcon_v2/stills/wing.jpg)](https://github.com/jamalxcode/falcon/raw/main/falcon_v2.mp4) |
+| [Download the original in 1080p · 74.1 MB](https://github.com/jamalxcode/falcon/raw/main/falcon_view.mp4) | [Download v2 in 1080p · 9.8 MB](https://github.com/jamalxcode/falcon/raw/main/falcon_v2.mp4) |
+| [Original preview · 640 × 360 · 10.2 MB](https://github.com/jamalxcode/falcon/raw/main/falcon_preview.mp4) | [V2 preview · 640 × 360 · 3.2 MB](https://github.com/jamalxcode/falcon/raw/main/falcon_v2_preview.mp4) |
 
-The houbara makes a last-second turn. Follow the shadow over the dunes, listen for the return whistle, and watch the falcon transfer its catch to the falconer's hand.
+Both full films run for **30 seconds at 1920 × 1080, 30 fps**, with 48 kHz stereo sound. Select a still or a download link to open the MP4.
 
-[![The new flight over the dunes](falcon_v2/stills/wing.jpg)](https://github.com/jamalxcode/falcon/raw/main/falcon_v2.mp4)
+For a fair comparison, use the two 1080p files. The original preview predates the final claw and feather fixes. The v2 preview comes from the finished v2 master. GitHub hosts a compact 1080p copy of v2. The [v2 build](falcon_v2/README.md#build) produces the higher-bitrate master.
 
-## Original version
+[Design notes](docs/design.md) · [Project conversation](docs/conversation.md) · [All 30 v2 changes](falcon_v2/README.md#what-changed)
 
-**The film**
+## What to look for
 
-- [Download the full film](https://github.com/jamalxcode/falcon/raw/main/falcon_view.mp4) (1920 × 1080, 30 fps, with sound, 71 MB)
-- [Download the small preview](https://github.com/jamalxcode/falcon/raw/main/falcon_preview.mp4) (640 × 360, made just before the last fixes to the claws and wing feathers)
+At **10 seconds**, look along the left wing. In v2 the falcon stops flapping and glides. At **18 seconds**, the houbara cuts left. Watch the falcon's shadow as it banks to follow.
 
-| | |
-|---|---|
-| ![The falconer](docs/stills/falconer.jpg) | ![Along the wing](docs/stills/wing.jpg) |
-| ![The catch](docs/stills/catch.jpg) | ![Landing on the cuff](docs/stills/landing.jpg) |
+| Moment | Original | V2 |
+| --- | --- | --- |
+| First look | ![Original falconer in the desert](docs/stills/falconer.jpg) | ![V2 falconer making eye contact](falcon_v2/stills/falconer.jpg) |
+| Contact at 19.4 s | ![Original catch](docs/stills/catch.jpg) | ![V2 talons closing as feathers lift from the houbara](falcon_v2/stills/catch.jpg) |
 
-Everything is made by the code in `src/`, with no photos, downloaded models, stock sounds or generative video.
+Listen for the two-note whistle around **23.2 seconds** in v2. It bridges the blink that shortens the flight home. As the falcon lands, the falconer supports the catch with his free hand and the feet settle on the woven cuff.
 
-## What happens
+## Rebuild a film
 
-| Time (s) | |
-|---|---|
-| 0.0 | Darkness under the leather hood, then it lifts on a desert sunrise |
-| 2.5 | A look round at the falconer |
-| 5.0 | Launch, and the climb over the dunes |
-| 12.6 | The falcon's sight narrows on a distant houbara |
-| 14.5 | The dive |
-| 19.4 | The catch, without gore |
-| 23.2 | A blink, and the falconer is in sight |
-| 27.9 | Landing on the arm |
-| 29.0 | The hood comes down |
+Both versions generate the landscape, characters, feathers, animation and sound from code. Run the command for the version you want from the repository root. Each build writes to its own video filenames.
 
-## Build
+| Version | Full render | Quick preview | Setup |
+| --- | --- | --- | --- |
+| Original | `./make.sh` | `./make.sh preview` | zsh, Blender 5.3 with Cycles and Metal, FFmpeg |
+| V2 | `./falcon_v2/make.sh` | `./falcon_v2/make.sh preview` | x86-64 Linux, Blender, Python with NumPy, C++17, OpenMP, Embree 4 and FFmpeg. [Build and test instructions](falcon_v2/README.md) |
 
-You need Blender 5.3 and ffmpeg. Everything runs in Blender's own Python, so there is nothing else to install.
+The original took a little over an hour to render on an M3 Max. V2 uses Blender for geometry and animation, then a CPU ray tracer for lighting, materials and camera effects.
 
-```bash
-./make.sh preview
-```
+### Source guide
 
-```bash
-./make.sh
-```
-
-The first makes a 640 × 360 preview. The second makes the 1920 × 1080 film as `falcon_view.mp4`. On an M3 Max the full film took a little over an hour to render.
-
-## Code
-
-- `src/film.py`: the performance, meaning eye path, gaze, wings, feet, hood, blinks and the houbara's flight
-- `src/world.py`: dune heights, sun position and maths helpers
-- `src/scene.py`: desert, falconer, falcon, houbara, light and camera
-- `src/bedouin.py`: the falconer, with his shemagh, agal, thobe, eyes and woven cuff
-- `src/face.py`: his face, sculpted from smooth-blended shapes, with stubble and brows
-- `src/man.py`: his thobe and the hanging headcloth, draped by cloth simulation
-- `src/render.py`: renders the frames
-- `src/post.py`: exposure, sun glare, eyelids, tone and grain
-- `src/audio.py`: wind, wingbeats, bells, strike and landing, synthesised from the same flight
-- `src/bl.py`: Blender helpers for meshes, materials and keyframes
+| Component | Original | V2 |
+| --- | --- | --- |
+| Flight and gaze | [Timeline](src/film.py) | [Timeline](falcon_v2/src/film.py) · [Bird rigs](falcon_v2/src/birds.py) |
+| Desert | [Terrain](src/world.py) · [Scene](src/scene.py) | [Terrain](falcon_v2/src/world.py) · [Camp](falcon_v2/src/camp.py) · [Windblown sand](falcon_v2/src/dust.py) |
+| Falconer | [Character](src/bedouin.py) · [Face](src/face.py) · [Cloth](src/man.py) | [Character and handover](falcon_v2/src/bedouin.py) · [Face](falcon_v2/src/face.py) · [Cloth](falcon_v2/src/man.py) |
+| Picture | [Blender helpers](src/bl.py) · [Cycles](src/render.py) · [Post](src/post.py) | [Blender export](falcon_v2/src/export.py) · [Ray tracer](falcon_v2/src/render.cpp) · [Shading](falcon_v2/src/shade.hpp) |
+| Sound | [Original mix](src/audio.py) | [V2 stereo mix](falcon_v2/src/audio.py) |
+| Checks | [Flight diagnostics](src/film.py) | [Flight and rig checks](falcon_v2/src/check.py) |
 
 ## Inspiration and credits
 
-This film was inspired by **[Squirrel View](https://github.com/Zambrini/squirrel-view-opus-5-6)** by [Zambrini](https://github.com/Zambrini), a 30-second film of an oak wood seen through the eyes of a red squirrel, made with Claude Opus 5.6.
+Daniel Zambrini's [Squirrel View](https://github.com/Zambrini/squirrel-view-opus-5-6), made with Claude Opus 5.6, follows a red squirrel through an oak wood. [Watch his film on X](https://x.com/DanielZambrini/status/2135352552531108343).
 
-**Watch the squirrel film:** [Daniel Zambrini's post on X](https://x.com/DanielZambrini/status/2135352552531108343)
+The 30-second animal viewpoint, wide lens, procedural models and shared animation and sound timeline came from that project. The original [Blender helpers](src/bl.py) closely follow its shader-node helper structure. The story, flight, desert, falconer, falcon and houbara belong to Falcon View.
 
-This film takes from it:
-
-- the idea of a 30-second film through an animal's eyes, with a wide fisheye view
-- making everything from code: Python for the models and movement, Blender Cycles for the picture, and synthesised sound
-- baking the whole performance first, so that picture and sound follow the same data
-- the Blender helper layer: `src/bl.py` closely follows the structure of that project's `src/bl.py`, especially its shader-node helper
-
-The story, flight, desert, falconer, falcon and houbara are this project's own.
-
-## Links
-
-- [This project](https://github.com/jamalxcode/falcon)
-- [Squirrel View code](https://github.com/Zambrini/squirrel-view-opus-5-6) and [the squirrel film on X](https://x.com/DanielZambrini/status/2135352552531108343)
-- [Blender](https://www.blender.org) and [FFmpeg](https://ffmpeg.org), the tools used
-
-## Notes
-
-- [Design ideas and links](docs/design.md)
-- [The conversation behind it](docs/conversation.md)
+[Project repository](https://github.com/jamalxcode/falcon) · [Blender](https://www.blender.org) · [FFmpeg](https://ffmpeg.org)
