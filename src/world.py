@@ -1,7 +1,7 @@
 """Terrain heights, shared constants and small maths helpers (numpy only)."""
 import numpy as np
 FPS=30; N=900
-SUN_AZ,SUN_EL=np.radians(52),np.radians(13)   # azimuth from +y towards +x
+SUN_AZ,SUN_EL=np.radians(36),np.radians(12)   # azimuth from +y towards +x
 SUN=np.array([np.sin(SUN_AZ)*np.cos(SUN_EL),np.cos(SUN_AZ)*np.cos(SUN_EL),np.sin(SUN_EL)])
 def _h(i,j,s):
     n=(i.astype(np.int64)*374761393+j.astype(np.int64)*668265263+s*982451653)&0xffffffff
@@ -24,7 +24,7 @@ def height(x,y):
     # gravel flat where the chase happens
     d=np.hypot((x-22)/55,(y-370)/130); f=1-smooth(.55,1.25,d); h=h*(1-f)+f*(1.0+.5*vnoise(x/30,y/30,9)+.12*vnoise(x/5,y/5,10))
     # firm crest under the falconer's feet
-    f=1-smooth(1.5,14,np.hypot(x,y)); return h*(1-f)+f*(9.0-.02*(x*x+y*y)**.5)
+    r=np.hypot(x*1.25,y*.8+.0*x); f=np.exp(-(r/34)**2); h=h*(1-f)+f*8.0; f=1-smooth(1.2,7,np.hypot(x,y)); return h*(1-f)+f*(7.6-.012*(x*x+y*y))
 def nrm(v): v=np.asarray(v,float); return v/(np.linalg.norm(v,axis=-1,keepdims=True)+1e-12)
 def gauss(a,s):
     k=np.arange(-int(4*s)-1,int(4*s)+2); w=np.exp(-.5*(k/s)**2); w/=w.sum(); a=np.asarray(a,float); p=len(k)//2

@@ -52,7 +52,7 @@ gaze=nrm(np.where(cut[:,None],gauss(np.where(cut[:,None],gaze,gaze[int(TC*FPS)])
 shake=keys(t,[(0,0),(14.6,0),(16.8,.005),(17.4,.007),(18.2,.002),(19.35,.002),(19.45,.022),(20.1,.003),(21,0),(30,0)])
 rng=np.random.default_rng(4); jit=gauss(rng.normal(size=(N,3)),1.)*2; gaze=nrm(gaze+jit*shake[:,None])
 roll=bank*.62+jit[:,0]*shake*1.2; HEAD=frame(gaze,roll=roll)
-half=keys(t,[(0,56),(12.55,58),(13.25,2.1),(13.95,2.0),(14.45,50),(15.2,58),(16.8,66),(18.2,58),(30,56)])   # half horizontal field, degrees
+half=keys(t,[(0,56),(12.55,58),(13.3,1.25),(13.95,1.15),(14.45,50),(15.2,58),(16.8,66),(18.2,58),(30,56)])   # half horizontal field, degrees
 R=dict(t=t,eye=eye,v=v,speed=speed,body=BODY,head=HEAD,half=half,fold=fold,phase=phase,amp=amp,flare=flare,reach=reach,grip=grip,perchL=perchL,hood=hood,lid=lid,hp=hp,hf=hf,hfly=HOUB_FLY,cut=cut,bank=bank,shake=shake,fr=fr)
 if __name__=='__main__':
     clr=eye[:,2]-height(eye[:,0],eye[:,1])

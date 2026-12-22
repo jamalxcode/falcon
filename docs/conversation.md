@@ -19,3 +19,19 @@ i want a 30 second representation of the falcon, catching its prey and returning
 **User:** save any files here https://github.com/jamalxcode/falcon including readme, our convo and links and design ideas
 
 **Claude:** Set up this repository.
+
+**User:** refrence the source of inspiration and ideas in readme
+
+Zambrini/squirrel-view-opus-5-6 (→ github.com)
+
+**Claude:** Added an "Inspiration and credits" section to the README.
+
+**User:** how do i download squirrel_view.mp4
+
+**Claude:** The finished video isn't posted in that repository, so it has to be built from the code.
+
+**Claude:** Built the scene and sound and started a low-resolution preview. Full-size test frames took about 4 to 5 seconds each, so the estimate for the full render dropped to about 70 minutes.
+
+**User:** show me the preview when its done
+
+**Claude:** Sent the 30-second preview.

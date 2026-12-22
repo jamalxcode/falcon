@@ -2,9 +2,9 @@
 
 A 30-second film seen through the eyes of an Arabian hunting falcon: off a Bedouin falconer's arm, over the dunes, down onto a houbara bustard, and home again.
 
-**Status: in progress.** The terrain, the flight path and a first falconer are written. The other models, picture and sound are still to come.
+**Status: preview stage.** The scene, flight and sound are complete, and there is a low-resolution preview with sound: [falcon_preview.mp4](falcon_preview.mp4). The full 1080p render has not been made yet.
 
-Everything is meant to be made by the code in `src/`, with no photos, downloaded models, stock sounds or generative video.
+Everything is made by the code in `src/`, with no photos, downloaded models, stock sounds or generative video.
 
 ## What happens
 
@@ -20,18 +20,30 @@ Everything is meant to be made by the code in `src/`, with no photos, downloaded
 | 27.9 | Landing on the arm |
 | 29.0 | The hood comes down |
 
-## Code
+## Build
 
-- `src/world.py`: dune heights, sun position and maths helpers
-- `src/bl.py`: Blender helpers for meshes, materials and keyframes
-- `src/man.py`: the falconer, with clothing draped by cloth simulation
-- `src/film.py`: the performance, meaning eye path, gaze, wings, feet, hood, blinks and the houbara's flight
-
-To print the flight path, with Blender 5.3 installed:
+You need Blender 5.3 and ffmpeg. Everything runs in Blender's own Python, so there is nothing else to install.
 
 ```bash
-cd src && blender -b --factory-startup --python-expr "import sys,runpy; sys.path.insert(0,'.'); runpy.run_path('film.py', run_name='__main__')"
+./make.sh preview
 ```
+
+```bash
+./make.sh
+```
+
+The first makes a 640 × 360 preview. The second makes the 1920 × 1080 film as `falcon_view.mp4`. On an M3 Max, test frames at full size took about 4 to 5 seconds each, so the full film should take about 70 minutes.
+
+## Code
+
+- `src/film.py`: the performance, meaning eye path, gaze, wings, feet, hood, blinks and the houbara's flight
+- `src/world.py`: dune heights, sun position and maths helpers
+- `src/scene.py`: desert, falconer, falcon, houbara, light and camera
+- `src/man.py`: the falconer's clothing, draped by cloth simulation
+- `src/render.py`: renders the frames
+- `src/post.py`: exposure, sun glare, eyelids, tone and grain
+- `src/audio.py`: wind, wingbeats, bells, strike and landing, synthesised from the same flight
+- `src/bl.py`: Blender helpers for meshes, materials and keyframes
 
 ## Inspiration and credits
 
